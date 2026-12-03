@@ -8,8 +8,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 class Config:
-    # Archivo SQLite
-    DATABASE = os.environ.get("RESERVAS_DB", str(BASE_DIR / "instancia" / "reservas.db"))
+    # Archivo SQLite. En Vercel se usa /tmp, que es escribible pero temporal.
+    _database_defecto = "/tmp/reservas.db" if os.environ.get("VERCEL") else str(BASE_DIR / "instancia" / "reservas.db")
+    DATABASE = os.environ.get("RESERVAS_DB", _database_defecto)
 
     # Interfaz y puerto donde escucha la API.
     # 0.0.0.0 = acepta conexiones de otros equipos de la red (teléfonos, otros PC).
